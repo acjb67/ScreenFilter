@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'com.dsh.screenfilter'
+    compileSdk 35
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all { jvmArgs "--add-opens=java.base/java.io=ALL-UNNAMED" }
+    }
+    defaultConfig {
+        applicationId 'com.dsh.screenfilter.studio'
+        minSdk 26
+        targetSdk 35
+        versionCode 9
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
